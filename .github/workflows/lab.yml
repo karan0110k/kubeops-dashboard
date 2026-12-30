@@ -1,5 +1,11 @@
 name: Kubernetes lab
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
 permissions:
   contents: read
 jobs:
@@ -18,11 +24,31 @@ jobs:
         with:
           node-version: "24"
       - run: node --test test.mjs
+      - run: node --check snapshot.js
       - run: python -m pip install -r requirements.txt
       - uses: helm/kind-action@v1
         with:
           cluster_name: kubeops
       - run: helm install lab chart --namespace kubeops-lab --create-namespace --wait --timeout 4m
       - run: KUBECONFIG="$HOME/.kube/config" python -m pytest -q
+      - run: python capture.py
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
       - if: failure()
         run: kubectl -n kubeops-lab get pods,deployments,events || true
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: integration
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency: kubeops-pages
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
