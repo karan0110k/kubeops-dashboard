@@ -4,10 +4,17 @@ KubeOps is a local Kubernetes dashboard for inspecting pods and reviewing change
 
 | Mode | Data | Changes |
 | --- | --- | --- |
-| GitHub Pages and local / | Synthetic cluster inventory and metrics | Browser simulation only |
+| GitHub Pages | Latest successful Kind capture, including kubelet CPU, memory and readiness | Read-only |
+| Restart simulator and local / | Synthetic cluster inventory and metrics | Browser simulation only |
 | Local /live | Kubernetes API, pod logs, readiness, nodes and events | Review and apply a restart, scale or rollback |
 
-[Open the interactive demo](https://karan0110k.github.io/kubeops-dashboard/)
+[Open the Kubernetes snapshot](https://karan0110k.github.io/kubeops-dashboard/) · [See workflow runs](https://github.com/karan0110k/kubeops-dashboard/actions/workflows/lab.yml)
+
+The workflow runs after changes to main, on manual dispatch and daily at 04:17 UTC. It tests the API on a fresh Kind cluster, then scales storefront from two replicas to four and back. Each sample records actual elapsed time, the kubelet node CPU and memory working set, and Kubernetes deployment readiness. Pod status and recent event reasons are captured at the end. The cluster is removed after the job. A failed capture leaves the last successful site online.
+
+The site links each snapshot to its GitHub Actions run. Only curated fields and static assets are published. No cluster credentials, raw logs, IP addresses or Kubernetes control endpoints are sent to visitors.
+
+## [Restart simulator](https://karan0110k.github.io/kubeops-dashboard/simulator.html)
 
 The public simulator shows how a platform team can review a restart request and follow a rolling replacement across a Kubernetes workload. Three simulated AKS clusters let you explore the workflow without credentials or infrastructure.
 
