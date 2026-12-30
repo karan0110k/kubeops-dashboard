@@ -1,0 +1,28 @@
+name: Kubernetes lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      KUBEOPS_CONTEXT: kind-kubeops
+      KUBEOPS_TEST: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test test.mjs
+      - run: python -m pip install -r requirements.txt
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: kubeops
+      - run: helm install lab chart --namespace kubeops-lab --create-namespace --wait --timeout 4m
+      - run: KUBECONFIG="$HOME/.kube/config" python -m pytest -q
+      - if: failure()
+        run: kubectl -n kubeops-lab get pods,deployments,events || true
