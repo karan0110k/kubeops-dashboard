@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env*
+node_modules/
+.DS_Store
+
+*.sqlite3*
+pytest-cache-files-*/
+*.kubeconfig
+.helm/

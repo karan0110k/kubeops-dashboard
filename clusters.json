@@ -1,0 +1,350 @@
+[
+  {
+    "id": "aks-prod-east",
+    "region": "East US",
+    "version": "1.34.2",
+    "nodes": 6,
+    "workloads": [
+      {
+        "name": "checkout-api",
+        "ns": "commerce",
+        "replicas": 8,
+        "state": "Healthy",
+        "cpu": 128,
+        "mem": 302,
+        "version": "1.2.1"
+      },
+      {
+        "name": "orders-worker",
+        "ns": "commerce",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 84,
+        "mem": 208,
+        "version": "2.3.1"
+      },
+      {
+        "name": "storefront",
+        "ns": "frontend",
+        "replicas": 8,
+        "state": "Healthy",
+        "cpu": 63,
+        "mem": 132,
+        "version": "3.4.1"
+      },
+      {
+        "name": "inventory-sync",
+        "ns": "supply",
+        "replicas": 4,
+        "state": "Degraded",
+        "cpu": 193,
+        "mem": 428,
+        "version": "4.5.1"
+      },
+      {
+        "name": "events-gateway",
+        "ns": "platform",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 82,
+        "mem": 237,
+        "version": "1.6.1"
+      },
+      {
+        "name": "catalog-api",
+        "ns": "commerce",
+        "replicas": 5,
+        "state": "Healthy",
+        "cpu": 105,
+        "mem": 324,
+        "version": "2.7.1"
+      },
+      {
+        "name": "notifications",
+        "ns": "platform",
+        "replicas": 3,
+        "state": "Pending",
+        "cpu": 35,
+        "mem": 118,
+        "version": "3.8.1"
+      },
+      {
+        "name": "cart-api",
+        "ns": "commerce",
+        "replicas": 7,
+        "state": "Healthy",
+        "cpu": 129,
+        "mem": 319,
+        "version": "4.9.1"
+      },
+      {
+        "name": "audit-stream",
+        "ns": "platform",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 69,
+        "mem": 164,
+        "version": "1.2.1"
+      },
+      {
+        "name": "session-cache",
+        "ns": "frontend",
+        "replicas": 5,
+        "state": "Healthy",
+        "cpu": 45,
+        "mem": 128,
+        "version": "2.3.1"
+      },
+      {
+        "name": "metrics-agent",
+        "ns": "platform",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 74,
+        "mem": 178,
+        "version": "3.4.1"
+      },
+      {
+        "name": "product-index",
+        "ns": "supply",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 118,
+        "mem": 302,
+        "version": "4.5.1"
+      },
+      {
+        "name": "shipping-api",
+        "ns": "supply",
+        "replicas": 3,
+        "state": "Degraded",
+        "cpu": 170,
+        "mem": 342,
+        "version": "1.6.1"
+      },
+      {
+        "name": "profile-service",
+        "ns": "frontend",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 92,
+        "mem": 265,
+        "version": "2.7.1"
+      },
+      {
+        "name": "media-worker",
+        "ns": "frontend",
+        "replicas": 3,
+        "state": "Healthy",
+        "cpu": 119,
+        "mem": 380,
+        "version": "3.8.1"
+      },
+      {
+        "name": "search-api",
+        "ns": "commerce",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 145,
+        "mem": 360,
+        "version": "4.9.1"
+      }
+    ]
+  },
+  {
+    "id": "aks-staging-west",
+    "region": "West Europe",
+    "version": "1.34.3",
+    "nodes": 4,
+    "workloads": [
+      {
+        "name": "checkout-api",
+        "ns": "commerce",
+        "replicas": 7,
+        "state": "Healthy",
+        "cpu": 128,
+        "mem": 302,
+        "version": "1.2.2"
+      },
+      {
+        "name": "orders-worker",
+        "ns": "commerce",
+        "replicas": 5,
+        "state": "Healthy",
+        "cpu": 84,
+        "mem": 208,
+        "version": "2.3.2"
+      },
+      {
+        "name": "storefront",
+        "ns": "frontend",
+        "replicas": 7,
+        "state": "Healthy",
+        "cpu": 63,
+        "mem": 132,
+        "version": "3.4.2"
+      },
+      {
+        "name": "inventory-sync",
+        "ns": "supply",
+        "replicas": 3,
+        "state": "Degraded",
+        "cpu": 193,
+        "mem": 428,
+        "version": "4.5.2"
+      },
+      {
+        "name": "events-gateway",
+        "ns": "platform",
+        "replicas": 5,
+        "state": "Healthy",
+        "cpu": 82,
+        "mem": 237,
+        "version": "1.6.2"
+      },
+      {
+        "name": "catalog-api",
+        "ns": "commerce",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 105,
+        "mem": 324,
+        "version": "2.7.2"
+      },
+      {
+        "name": "notifications",
+        "ns": "platform",
+        "replicas": 2,
+        "state": "Pending",
+        "cpu": 35,
+        "mem": 118,
+        "version": "3.8.2"
+      },
+      {
+        "name": "cart-api",
+        "ns": "commerce",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 129,
+        "mem": 319,
+        "version": "4.9.2"
+      },
+      {
+        "name": "audit-stream",
+        "ns": "platform",
+        "replicas": 3,
+        "state": "Healthy",
+        "cpu": 69,
+        "mem": 164,
+        "version": "1.2.2"
+      },
+      {
+        "name": "session-cache",
+        "ns": "frontend",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 45,
+        "mem": 128,
+        "version": "2.3.2"
+      },
+      {
+        "name": "metrics-agent",
+        "ns": "platform",
+        "replicas": 5,
+        "state": "Healthy",
+        "cpu": 74,
+        "mem": 178,
+        "version": "3.4.2"
+      },
+      {
+        "name": "product-index",
+        "ns": "supply",
+        "replicas": 3,
+        "state": "Healthy",
+        "cpu": 118,
+        "mem": 302,
+        "version": "4.5.2"
+      }
+    ]
+  },
+  {
+    "id": "aks-dev-central",
+    "region": "Central India",
+    "version": "1.35.1",
+    "nodes": 3,
+    "workloads": [
+      {
+        "name": "checkout-api",
+        "ns": "commerce",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 128,
+        "mem": 302,
+        "version": "1.2.3"
+      },
+      {
+        "name": "orders-worker",
+        "ns": "commerce",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 84,
+        "mem": 208,
+        "version": "2.3.3"
+      },
+      {
+        "name": "storefront",
+        "ns": "frontend",
+        "replicas": 6,
+        "state": "Healthy",
+        "cpu": 63,
+        "mem": 132,
+        "version": "3.4.3"
+      },
+      {
+        "name": "inventory-sync",
+        "ns": "supply",
+        "replicas": 2,
+        "state": "Degraded",
+        "cpu": 193,
+        "mem": 428,
+        "version": "4.5.3"
+      },
+      {
+        "name": "events-gateway",
+        "ns": "platform",
+        "replicas": 4,
+        "state": "Healthy",
+        "cpu": 82,
+        "mem": 237,
+        "version": "1.6.3"
+      },
+      {
+        "name": "catalog-api",
+        "ns": "commerce",
+        "replicas": 3,
+        "state": "Healthy",
+        "cpu": 105,
+        "mem": 324,
+        "version": "2.7.3"
+      },
+      {
+        "name": "notifications",
+        "ns": "platform",
+        "replicas": 2,
+        "state": "Healthy",
+        "cpu": 35,
+        "mem": 118,
+        "version": "3.8.3"
+      },
+      {
+        "name": "cart-api",
+        "ns": "commerce",
+        "replicas": 5,
+        "state": "Healthy",
+        "cpu": 129,
+        "mem": 319,
+        "version": "4.9.3"
+      }
+    ]
+  }
+]
